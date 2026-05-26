@@ -1,542 +1,902 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Notes Management Web Application - INT332</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:Arial,sans-serif;background:#f0f2f5;display:flex;justify-content:center;padding:30px 20px;min-height:100vh;transition:background 0.3s}
-    body.dark{background:#1a1a2e}
+    :root{
+      --bg:#0f0f13;
+      --surface:#1a1a22;
+      --surface2:#222230;
+      --surface3:#2a2a3a;
+      --border:#2e2e42;
+      --accent:#7c6ef7;
+      --accent2:#5b9cf6;
+      --accent-glow:rgba(124,110,247,0.25);
+      --yellow:#f5c842;
+      --yellow-bg:#2a2410;
+      --text:#e8e8f0;
+      --text2:#9090b0;
+      --text3:#5a5a7a;
+      --green:#4ecb71;
+      --red:#f06060;
+      --orange:#f09060;
+      --sidebar-w:220px;
+      --radius:14px;
+    }
+    body.light{
+      --bg:#f0f0f8;
+      --surface:#fff;
+      --surface2:#f5f5fc;
+      --surface3:#ebebf8;
+      --border:#e0e0f0;
+      --text:#1a1a2e;
+      --text2:#5a5a8a;
+      --text3:#9090b0;
+      --yellow-bg:#fffbe6;
+    }
 
-    /* ── HOME PAGE ── */
-    .home{background:white;border-radius:12px;padding:28px;width:100%;max-width:600px;box-shadow:0 2px 12px rgba(0,0,0,0.1);transition:background 0.3s}
-    body.dark .home{background:#16213e;box-shadow:0 2px 20px rgba(0,0,0,0.4)}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background 0.3s,color 0.3s}
 
-    .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-    .header h1{color:#1a1a2e;font-size:20px;font-weight:700}
-    body.dark .header h1{color:#e0e0e0}
-    .dark-btn{background:none;border:1px solid #ccc;border-radius:20px;padding:5px 16px;cursor:pointer;font-size:12px;color:#555;font-weight:500;transition:all 0.2s}
-    body.dark .dark-btn{border-color:#444;color:#aaa}
-    .dark-btn:hover{background:#f5f5f5}
-    body.dark .dark-btn:hover{background:#2a2a4a}
+    /* ══════ LOGIN PAGE ══════ */
+    #loginPage{display:flex;min-height:100vh}
 
-    .conn-status{font-size:12px;color:#27ae60;margin-bottom:18px;font-weight:500}
-    .conn-status.offline{color:#e74c3c}
+    .login-left{
+      flex:1;
+      background:linear-gradient(145deg,#0a0a14 0%,#14103a 50%,#0d1a3a 100%);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      padding:60px;position:relative;overflow:hidden;
+    }
+    .mesh{position:absolute;inset:0;opacity:0.5;background:
+      radial-gradient(ellipse at 20% 20%,rgba(124,110,247,0.3) 0%,transparent 50%),
+      radial-gradient(ellipse at 80% 80%,rgba(91,156,246,0.2) 0%,transparent 50%),
+      radial-gradient(ellipse at 50% 50%,rgba(78,203,113,0.05) 0%,transparent 60%)}
+    .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(124,110,247,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(124,110,247,0.07) 1px,transparent 1px);background-size:40px 40px;opacity:0.5}
+    .orb{position:absolute;border-radius:50%;filter:blur(60px);animation:pulse 8s ease-in-out infinite}
+    .orb1{width:400px;height:400px;background:rgba(124,110,247,0.15);top:-100px;left:-100px;animation-delay:0s}
+    .orb2{width:300px;height:300px;background:rgba(91,156,246,0.12);bottom:-80px;right:-80px;animation-delay:3s}
+    .orb3{width:200px;height:200px;background:rgba(78,203,113,0.08);top:50%;left:40%;animation-delay:6s}
+    @keyframes pulse{0%,100%{transform:scale(1);opacity:0.7}50%{transform:scale(1.15);opacity:1}}
 
-    .section-label{font-size:11px;color:#666;font-weight:600;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.4px}
-    body.dark .section-label{color:#777}
+    .login-left-inner{position:relative;z-index:2;text-align:center;color:white;max-width:400px;display:flex;flex-direction:column;align-items:center}
+    .app-logo-big{
+      width:72px;height:72px;background:var(--accent-glow);border:1.5px solid rgba(124,110,247,0.5);
+      border-radius:20px;display:flex;align-items:center;justify-content:center;
+      font-size:28px;font-weight:800;color:var(--accent);margin:0 auto 28px;
+      backdrop-filter:blur(20px);box-shadow:0 0 40px rgba(124,110,247,0.3);
+      letter-spacing:-1px;
+    }
+    .login-left-inner h1{font-size:26px;font-weight:700;margin-bottom:12px;line-height:1.3;letter-spacing:-0.5px}
+    .login-left-inner p{font-size:13px;opacity:0.65;line-height:1.8;margin-bottom:36px}
+    .feat{display:flex;align-items:center;gap:10px;margin-bottom:14px;text-align:left;font-size:13px;opacity:0.85}
+    .feat-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;box-shadow:0 0 6px var(--accent)}
+    .tbadges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:28px}
+    .tbadge{padding:3px 10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:20px;font-size:10px;color:rgba(255,255,255,0.6);backdrop-filter:blur(4px)}
 
-    .search-wrap{margin-bottom:16px}
-    .search-wrap input{width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:8px;font-size:13px;outline:none;background:white;color:#333;transition:border 0.2s}
-    body.dark .search-wrap input{background:#1a1a2e;border-color:#444;color:#e0e0e0}
-    .search-wrap input:focus{border-color:#4A90E2}
+    .login-right{
+      width:460px;flex-shrink:0;background:var(--surface);display:flex;flex-direction:column;
+      align-items:center;justify-content:center;padding:52px 44px;
+    }
+    .lh{text-align:center;margin-bottom:30px}
+    .lh h2{font-size:24px;font-weight:700;color:var(--text);margin-bottom:6px;letter-spacing:-0.5px}
+    .lh p{font-size:13px;color:var(--text2)}
+    .auth-tabs{display:flex;background:var(--surface2);border-radius:10px;padding:4px;margin-bottom:26px;width:100%;border:1px solid var(--border)}
+    .auth-tab{flex:1;padding:9px;text-align:center;border-radius:7px;cursor:pointer;font-size:13px;font-weight:500;color:var(--text2);transition:all 0.2s;border:none;background:none}
+    .auth-tab.active{background:var(--accent);color:white;box-shadow:0 2px 12px var(--accent-glow)}
+    .auth-form{width:100%}
+    .fg{margin-bottom:16px}
+    .flabel{font-size:11px;font-weight:600;color:var(--text2);margin-bottom:6px;display:block;text-transform:uppercase;letter-spacing:0.5px}
+    .finput{
+      width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:9px;
+      font-size:14px;outline:none;color:var(--text);background:var(--surface2);
+      font-family:'Inter',sans-serif;transition:all 0.2s;
+    }
+    .finput:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+    .inwrap{position:relative}
+    .iicon{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:12px;cursor:pointer;user-select:none}
+    .swrap{margin-top:6px;display:none}.swrap.show{display:block}
+    .sbar{height:3px;border-radius:2px;background:var(--border);margin-bottom:4px;overflow:hidden}
+    .sfill{height:100%;border-radius:2px;width:0%;transition:width 0.3s,background 0.3s}
+    .stxt{font-size:11px;color:var(--text3)}
+    .form-row2{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+    .rem{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2);cursor:pointer}
+    .rem input{accent-color:var(--accent)}
+    .flink{font-size:12px;color:var(--accent);cursor:pointer;text-decoration:none;font-weight:500}
+    .flink:hover{text-decoration:underline}
+    .asub{
+      width:100%;padding:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:white;border:none;border-radius:9px;cursor:pointer;font-size:14px;font-weight:600;
+      font-family:'Inter',sans-serif;transition:all 0.2s;letter-spacing:0.2px;
+    }
+    .asub:hover{transform:translateY(-1px);box-shadow:0 8px 24px var(--accent-glow)}
+    .asub:active{transform:translateY(0)}
+    .amsg{padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:14px;display:none;animation:fadein 0.3s}
+    .amsg.show{display:block}
+    .amsg.err{background:rgba(240,96,96,0.1);color:var(--red);border:1px solid rgba(240,96,96,0.25)}
+    .amsg.ok{background:rgba(78,203,113,0.1);color:var(--green);border:1px solid rgba(78,203,113,0.25)}
+    @keyframes fadein{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+    .demo-hint{margin-top:16px;padding:10px 14px;background:rgba(124,110,247,0.08);border-radius:8px;font-size:12px;color:var(--accent);text-align:center;border:1px solid rgba(124,110,247,0.2)}
 
-    .add-wrap{margin-bottom:16px}
-    .add-row{display:flex;gap:10px}
-    .add-row input{flex:1;padding:11px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;outline:none;color:#333;background:white;transition:border 0.2s}
-    body.dark .add-row input{background:#1a1a2e;border-color:#444;color:#e0e0e0}
-    .add-row input:focus{border-color:#4A90E2}
-    .add-btn{padding:11px 22px;background:#4A90E2;color:white;border:none;border-radius:8px;cursor:pointer;font-size:14px;font-weight:500}
-    .add-btn:hover{background:#357ABD}
+    .login-dark-btn{
+      position:fixed;top:16px;right:16px;background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:5px 14px;
+      cursor:pointer;font-size:12px;color:rgba(255,255,255,0.7);font-weight:500;z-index:100;
+      backdrop-filter:blur(10px);
+    }
+    body.light .login-dark-btn{background:rgba(0,0,0,0.06);border-color:rgba(0,0,0,0.1);color:var(--text2)}
 
-    .notes-count{font-size:12px;color:#888;margin-bottom:10px}
-    body.dark .notes-count{color:#555}
+    /* ══════ MAIN APP LAYOUT ══════ */
+    #appPage{display:none;min-height:100vh;flex-direction:row}
 
-    /* NOTE CARD */
-    .note-card{border:1px solid #eee;border-radius:8px;margin-bottom:8px;background:#fafafa;transition:all 0.15s;overflow:hidden}
-    body.dark .note-card{background:#0f3460;border-color:#1a4a7a}
-    .note-card:hover{border-color:#4A90E2;box-shadow:0 2px 8px rgba(74,144,226,0.12)}
+    /* SIDEBAR */
+    .sidebar{
+      width:var(--sidebar-w);flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);
+      display:flex;flex-direction:column;padding:20px 0;position:fixed;top:0;left:0;bottom:0;z-index:50;
+    }
+    .sb-logo{display:flex;align-items:center;gap:10px;padding:0 18px 24px;border-bottom:1px solid var(--border)}
+    .sb-logo-icon{width:32px;height:32px;background:var(--accent);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:white;flex-shrink:0;letter-spacing:-1px}
+    .sb-logo-text{font-size:13px;font-weight:700;color:var(--text);letter-spacing:-0.3px;line-height:1.3}
+    .sb-logo-sub{font-size:10px;color:var(--text3);font-weight:400}
 
-    .note-card-top{display:flex;align-items:center;padding:12px 14px;cursor:pointer;gap:10px}
-    .note-icon{width:34px;height:34px;border-radius:8px;background:#e8f4fd;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;font-weight:700;color:#4A90E2}
-    body.dark .note-icon{background:#1a3a5a;color:#7ab8f5}
-    .note-info{flex:1;min-width:0}
-    .note-title{font-size:14px;font-weight:600;color:#1a1a2e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    body.dark .note-title{color:#e0e0e0}
-    .note-preview{font-size:12px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
-    body.dark .note-preview{color:#666}
-    .note-date{font-size:11px;color:#bbb;flex-shrink:0}
-    body.dark .note-date{color:#555}
+    .sb-section{padding:16px 12px 6px;font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:1px}
+    .sb-item{
+      display:flex;align-items:center;gap:10px;padding:9px 16px;margin:1px 8px;border-radius:9px;
+      cursor:pointer;font-size:13px;color:var(--text2);font-weight:500;transition:all 0.15s;
+      text-decoration:none;
+    }
+    .sb-item:hover{background:var(--surface2);color:var(--text)}
+    .sb-item.active{background:rgba(124,110,247,0.15);color:var(--accent)}
+    .sb-icon{font-size:15px;width:18px;text-align:center;flex-shrink:0}
+    .sb-badge{margin-left:auto;background:var(--accent);color:white;border-radius:20px;font-size:10px;padding:1px 7px;font-weight:600}
+    .sb-conn{margin:auto 0 0;padding:14px 16px;border-top:1px solid var(--border)}
+    .sb-conn-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 6px var(--green)}
+    .sb-conn-dot.off{background:var(--red);box-shadow:0 0 6px var(--red)}
+    .sb-conn-text{font-size:11px;color:var(--text2)}
+    .sb-user{display:flex;align-items:center;gap:10px;padding:12px 16px;margin-top:8px;background:var(--surface2);margin-left:8px;margin-right:8px;border-radius:10px;cursor:pointer}
+    .sb-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+    .sb-uname{font-size:12px;font-weight:600;color:var(--text)}
+    .sb-urole{font-size:10px;color:var(--text3)}
+    .sb-logout{margin-left:auto;background:none;border:none;cursor:pointer;color:var(--text3);font-size:15px;padding:4px;border-radius:6px}
+    .sb-logout:hover{color:var(--red);background:rgba(240,96,96,0.1)}
 
-    .note-actions{display:flex;border-top:1px solid #eee}
-    body.dark .note-actions{border-color:#1a4a7a}
-    .nab{flex:1;padding:8px;background:none;border:none;cursor:pointer;font-size:12px;font-weight:500;transition:background 0.15s}
-    .nab+.nab{border-left:1px solid #eee}
-    body.dark .nab+.nab{border-color:#1a4a7a}
-    .open-btn-s{color:#4A90E2}.open-btn-s:hover{background:#eef4fc}
-    body.dark .open-btn-s:hover{background:#1a3a5a}
-    .edit-btn-s{color:#f39c12}.edit-btn-s:hover{background:#fef9e7}
-    body.dark .edit-btn-s:hover{background:#3a2a00}
-    .del-btn-s{color:#e74c3c}.del-btn-s:hover{background:#fdecea}
-    body.dark .del-btn-s:hover{background:#3a1a1a}
+    /* MAIN CONTENT */
+    .main{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;min-height:100vh}
 
-    .no-notes{text-align:center;padding:30px;color:#bbb;font-size:14px}
-    body.dark .no-notes{color:#555}
+    /* TOP BAR */
+    .topbar{
+      padding:18px 28px;display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--border);
+      background:var(--surface);position:sticky;top:0;z-index:40;
+    }
+    .topbar-title{font-size:17px;font-weight:700;color:var(--text);letter-spacing:-0.4px;flex:0 0 auto}
+    .topbar-search{
+      flex:1;max-width:400px;position:relative;
+    }
+    .topbar-search input{
+      width:100%;padding:9px 14px 9px 36px;border:1.5px solid var(--border);border-radius:10px;
+      font-size:13px;background:var(--surface2);color:var(--text);outline:none;font-family:'Inter',sans-serif;
+      transition:border 0.2s;
+    }
+    .topbar-search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+    .topbar-search input::placeholder{color:var(--text3)}
+    .ts-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:14px}
+    .topbar-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+    .tb-btn{padding:8px 16px;border-radius:9px;border:1.5px solid var(--border);background:none;color:var(--text2);font-size:12px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s}
+    .tb-btn:hover{border-color:var(--accent);color:var(--accent)}
+    .tb-btn.primary{background:var(--accent);border-color:var(--accent);color:white}
+    .tb-btn.primary:hover{background:#6a5de0;color:white}
 
-    .footer{margin-top:20px;padding-top:14px;border-top:1px solid #eee;font-size:11px;color:#bbb;text-align:center}
-    body.dark .footer{border-color:#2a2a4a;color:#444}
+    /* CONTENT AREA */
+    .content{padding:24px 28px;flex:1}
+    .section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    .section-title{font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.8px}
+    .section-action{font-size:12px;color:var(--accent);cursor:pointer;font-weight:500}
+    .section-action:hover{text-decoration:underline}
 
-    /* ── NOTE VIEW/EDIT PAGE ── */
-    .note-page{display:none;background:white;border-radius:12px;width:100%;max-width:700px;box-shadow:0 2px 16px rgba(0,0,0,0.12);overflow:hidden;transition:background 0.3s;flex-direction:column}
-    body.dark .note-page{background:#16213e}
-    .note-page.open{display:flex}
+    /* ADD ROW */
+    .add-area{display:flex;gap:10px;margin-bottom:24px;align-items:center}
+    .add-area input{
+      flex:1;padding:11px 16px;border:1.5px solid var(--border);border-radius:10px;
+      font-size:14px;background:var(--surface);color:var(--text);outline:none;
+      font-family:'Inter',sans-serif;transition:border 0.2s;
+    }
+    .add-area input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+    .add-area input::placeholder{color:var(--text3)}
+    .add-area-btn{padding:11px 22px;background:var(--accent);color:white;border:none;border-radius:10px;cursor:pointer;font-size:14px;font-weight:600;font-family:'Inter',sans-serif;transition:all 0.2s;flex-shrink:0}
+    .add-area-btn:hover{background:#6a5de0;transform:translateY(-1px)}
 
-    /* PAGE HEADER */
-    .np-header{background:#f8f9fa;border-bottom:1px solid #eee;padding:13px 20px;display:flex;align-items:center;gap:10px;flex-shrink:0}
-    body.dark .np-header{background:#0f3460;border-color:#1a4a7a}
-    .back-btn{padding:6px 14px;background:white;border:1px solid #ddd;border-radius:8px;cursor:pointer;font-size:13px;color:#555;font-weight:500;transition:all 0.15s;flex-shrink:0}
-    body.dark .back-btn{background:#1a1a2e;border-color:#444;color:#aaa}
-    .back-btn:hover{background:#f0f0f0;border-color:#4A90E2;color:#4A90E2}
+    /* NOTES GRID */
+    .notes-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+      gap:16px;
+    }
+
+    /* CARD */
+    .ncard{
+      border-radius:var(--radius);overflow:hidden;cursor:pointer;
+      transition:transform 0.2s,box-shadow 0.2s;position:relative;
+      animation:cardIn 0.25s ease both;
+      min-height:200px;display:flex;flex-direction:column;
+    }
+    @keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    .ncard:hover{transform:translateY(-4px)}
+
+    /* top accent bar */
+    .nc-accent{height:5px;width:100%;flex-shrink:0}
+
+    /* per-color themes */
+    .ncard.c-purple{background:#1a1530;border:1px solid #3d2f7a;box-shadow:0 4px 20px rgba(124,110,247,0.12)}
+    .ncard.c-purple:hover{box-shadow:0 12px 36px rgba(124,110,247,0.25)}
+    .ncard.c-purple .nc-accent{background:linear-gradient(90deg,#7c6ef7,#a78bfa)}
+    .ncard.c-purple .nc-title{color:#c4b5fd}
+    .ncard.c-purple .nc-tag{color:#7c6ef7}
+    .ncard.c-purple .nc-dot{background:#7c6ef7;box-shadow:0 0 8px #7c6ef7}
+    .ncard.c-purple .nc-preview{color:#8b8ba8}
+    .ncard.c-purple .nc-footer{border-color:#2d2460}
+    .ncard.c-purple .nc-date{color:#5a5a8a}
+
+    .ncard.c-blue{background:#0f1e35;border:1px solid #1a3a6a;box-shadow:0 4px 20px rgba(91,156,246,0.1)}
+    .ncard.c-blue:hover{box-shadow:0 12px 36px rgba(91,156,246,0.22)}
+    .ncard.c-blue .nc-accent{background:linear-gradient(90deg,#5b9cf6,#38bdf8)}
+    .ncard.c-blue .nc-title{color:#93c5fd}
+    .ncard.c-blue .nc-tag{color:#5b9cf6}
+    .ncard.c-blue .nc-dot{background:#5b9cf6;box-shadow:0 0 8px #5b9cf6}
+    .ncard.c-blue .nc-preview{color:#607090}
+    .ncard.c-blue .nc-footer{border-color:#1a3050}
+    .ncard.c-blue .nc-date{color:#4a6080}
+
+    .ncard.c-green{background:#0d1f17;border:1px solid #1a4a2a;box-shadow:0 4px 20px rgba(78,203,113,0.1)}
+    .ncard.c-green:hover{box-shadow:0 12px 36px rgba(78,203,113,0.22)}
+    .ncard.c-green .nc-accent{background:linear-gradient(90deg,#4ecb71,#34d399)}
+    .ncard.c-green .nc-title{color:#6ee7a0}
+    .ncard.c-green .nc-tag{color:#4ecb71}
+    .ncard.c-green .nc-dot{background:#4ecb71;box-shadow:0 0 8px #4ecb71}
+    .ncard.c-green .nc-preview{color:#4a7060}
+    .ncard.c-green .nc-footer{border-color:#1a3a24}
+    .ncard.c-green .nc-date{color:#3a6050}
+
+    .ncard.c-yellow{background:#1e1800;border:1px solid #4a3a00;box-shadow:0 4px 20px rgba(245,200,66,0.1)}
+    .ncard.c-yellow:hover{box-shadow:0 12px 36px rgba(245,200,66,0.2)}
+    .ncard.c-yellow .nc-accent{background:linear-gradient(90deg,#f5c842,#fbbf24)}
+    .ncard.c-yellow .nc-title{color:#fde68a}
+    .ncard.c-yellow .nc-tag{color:#d4a017}
+    .ncard.c-yellow .nc-dot{background:#f5c842;box-shadow:0 0 8px #f5c842}
+    .ncard.c-yellow .nc-preview{color:#8a7040}
+    .ncard.c-yellow .nc-footer{border-color:#3a2e00}
+    .ncard.c-yellow .nc-date{color:#7a6030}
+    /* folded corner for yellow */
+    .ncard.c-yellow::after{content:'';position:absolute;top:0;right:0;border-style:solid;border-width:0 26px 26px 0;border-color:transparent rgba(245,200,66,0.4) transparent transparent}
+
+    .ncard.c-orange{background:#1e1008;border:1px solid #4a2a10;box-shadow:0 4px 20px rgba(240,144,96,0.1)}
+    .ncard.c-orange:hover{box-shadow:0 12px 36px rgba(240,144,96,0.22)}
+    .ncard.c-orange .nc-accent{background:linear-gradient(90deg,#f09060,#fb923c)}
+    .ncard.c-orange .nc-title{color:#fdba74}
+    .ncard.c-orange .nc-tag{color:#ea7c3a}
+    .ncard.c-orange .nc-dot{background:#f09060;box-shadow:0 0 8px #f09060}
+    .ncard.c-orange .nc-preview{color:#7a5535}
+    .ncard.c-orange .nc-footer{border-color:#3a2010}
+    .ncard.c-orange .nc-date{color:#6a4525}
+
+    .nc-body{padding:16px 18px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+    .nc-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+    .nc-tag{font-size:10px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase}
+    .nc-top{display:flex;align-items:center;gap:8px}
+    .nc-title{font-size:14px;font-weight:700;line-height:1.45;word-break:break-word}
+    .nc-preview{font-size:12px;line-height:1.7;flex:1;word-break:break-word;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .nc-footer{display:flex;align-items:center;justify-content:space-between;margin-top:6px;padding-top:10px;border-top:1px solid}
+    .nc-date{font-size:10px;font-weight:500}
+    .nc-wordcount{font-size:10px;opacity:0.6;margin-top:2px}
+    .nc-actions{display:flex;gap:4px;opacity:0;transition:opacity 0.2s}
+    .ncard:hover .nc-actions{opacity:1}
+    .nca{padding:4px 10px;border-radius:6px;border:none;background:none;font-size:11px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.15s}
+    .nca.edit{color:#5b9cf6}.nca.edit:hover{background:rgba(91,156,246,0.15)}
+    .nca.del{color:#f06060}.nca.del:hover{background:rgba(240,96,96,0.12)}
+
+    .no-notes{grid-column:1/-1;text-align:center;padding:60px;color:var(--text3);font-size:14px}
+    .no-notes span{display:block;font-size:40px;margin-bottom:12px}
+
+    .notes-meta{font-size:12px;color:var(--text3);margin-bottom:14px}
+
+    /* ══════ NOTE VIEW/EDIT PAGE ══════ */
+    #notePage{
+      margin-left:var(--sidebar-w);min-height:100vh;
+      padding:40px 28px;
+      background:var(--bg);
+      display:none;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+    }
+    .note-page{
+      background:var(--surface);border-radius:16px;width:100%;max-width:760px;
+      box-shadow:0 4px 30px rgba(0,0,0,0.3);border:1px solid var(--border);
+      overflow:hidden;display:flex;flex-direction:column;
+    }
+    .np-header{
+      background:var(--surface2);border-bottom:1px solid var(--border);
+      padding:14px 20px;display:flex;align-items:center;gap:10px;flex-shrink:0;
+    }
+    .back-btn{
+      padding:6px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:8px;
+      cursor:pointer;font-size:13px;color:var(--text2);font-weight:500;transition:all 0.15s;
+      font-family:'Inter',sans-serif;
+    }
+    .back-btn:hover{border-color:var(--accent);color:var(--accent)}
     .np-header-mid{flex:1;min-width:0}
-    .np-breadcrumb{font-size:11px;color:#aaa;margin-bottom:2px}
-    body.dark .np-breadcrumb{color:#555}
-    .np-timestamp{font-size:11px;color:#bbb}
-    body.dark .np-timestamp{color:#555}
-    .np-header-btns{display:flex;gap:8px;flex-shrink:0}
-
-    /* MODE INDICATOR */
+    .np-breadcrumb{font-size:11px;color:var(--text3);margin-bottom:2px}
+    .np-timestamp{font-size:11px;color:var(--text3)}
     .mode-badge{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:0.3px}
-    .mode-read{background:#eafaf1;color:#27ae60;border:1px solid #c3f0d3}
-    body.dark .mode-read{background:#1a3a2a;border-color:#2a5a3a;color:#5dbf7a}
-    .mode-edit{background:#fef9e7;color:#f39c12;border:1px solid #fde9a2}
-    body.dark .mode-edit{background:#3a2a00;border-color:#6a5a00;color:#f39c12}
-
-    .edit-toggle-btn{padding:6px 16px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;border:none;transition:all 0.2s}
-    .btn-to-edit{background:#f39c12;color:white}
-    .btn-to-edit:hover{background:#d68910}
-    .btn-save{background:#27ae60;color:white}
-    .btn-save:hover{background:#1e8449}
-    .btn-cancel{background:white;border:1px solid #ddd;color:#555}
-    body.dark .btn-cancel{background:#1a1a2e;border-color:#444;color:#aaa}
-    .btn-cancel:hover{background:#f0f0f0}
-    .saved-msg{font-size:12px;color:#27ae60;font-weight:500;opacity:0;transition:opacity 0.3s;flex-shrink:0}
+    .mode-read{background:rgba(78,203,113,0.12);color:var(--green);border:1px solid rgba(78,203,113,0.25)}
+    .mode-edit{background:rgba(245,200,66,0.12);color:var(--yellow);border:1px solid rgba(245,200,66,0.25)}
+    .etbtn{padding:7px 16px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;border:none;transition:all 0.2s;font-family:'Inter',sans-serif}
+    .btn-to-edit{background:rgba(91,156,246,0.15);color:var(--accent2)}.btn-to-edit:hover{background:rgba(91,156,246,0.25)}
+    .btn-save{background:var(--green);color:white}.btn-save:hover{background:#3aac5a}
+    .btn-cancel{background:var(--surface);border:1.5px solid var(--border);color:var(--text2)}
+    .saved-msg{font-size:12px;color:var(--green);font-weight:600;opacity:0;transition:opacity 0.3s;flex-shrink:0}
     .saved-msg.show{opacity:1}
-
-    /* NOTE TITLE */
-    .np-title-wrap{padding:20px 24px 10px}
-    .np-title-view{font-size:22px;font-weight:700;color:#1a1a2e;word-break:break-word;line-height:1.3}
-    body.dark .np-title-view{color:#e0e0e0}
-    .np-title-inp{width:100%;border:none;border-bottom:2px solid #4A90E2;outline:none;font-size:22px;font-weight:700;color:#1a1a2e;background:transparent;font-family:Arial,sans-serif;padding-bottom:4px;display:none}
-    body.dark .np-title-inp{color:#e0e0e0}
-    .np-title-inp::placeholder{color:#ccc}
-
-    .np-divider{height:1px;background:#eee;margin:0 24px}
-    body.dark .np-divider{background:#2a2a4a}
-
-    /* NOTE CONTENT */
-    .np-content-wrap{flex:1;padding:16px 24px 20px;min-height:350px;display:flex;flex-direction:column}
-    .np-content-view{flex:1;font-size:14px;line-height:1.85;color:#333;white-space:pre-wrap;word-break:break-word;min-height:320px}
-    body.dark .np-content-view{color:#d0d0d0}
-    .np-content-empty{color:#ccc;font-style:italic;font-size:14px}
-    body.dark .np-content-empty{color:#555}
-    .np-content-inp{flex:1;width:100%;border:1px solid #e0e0e0;border-radius:8px;outline:none;resize:none;font-size:14px;line-height:1.85;color:#333;background:#fafafa;font-family:Arial,sans-serif;padding:12px;min-height:320px;display:none;transition:border 0.2s}
-    body.dark .np-content-inp{background:#1a1a2e;border-color:#444;color:#e0e0e0}
-    .np-content-inp:focus{border-color:#4A90E2}
-    .np-content-inp::placeholder{color:#ccc}
-
-    /* NOTE PAGE FOOTER */
-    .np-footer{padding:10px 24px;border-top:1px solid #eee;background:#fafafa;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
-    body.dark .np-footer{background:#0f2a4a;border-color:#1a4a7a}
-    .np-footer-info{font-size:11px;color:#bbb}
-    body.dark .np-footer-info{color:#555}
-    .np-del-btn{padding:5px 14px;background:none;border:1px solid #e74c3c;border-radius:6px;color:#e74c3c;cursor:pointer;font-size:12px;font-weight:500}
-    .np-del-btn:hover{background:#e74c3c;color:white}
-
-    .page-wrap{width:100%;display:flex;justify-content:center}
+    .np-title-wrap{padding:22px 26px 10px}
+    .np-title-view{font-size:22px;font-weight:800;color:var(--text);word-break:break-word;line-height:1.3;letter-spacing:-0.5px}
+    .np-title-inp{
+      width:100%;border:none;border-bottom:2px solid var(--accent);outline:none;
+      font-size:22px;font-weight:800;color:var(--text);background:transparent;
+      font-family:'Inter',sans-serif;padding-bottom:4px;display:none;letter-spacing:-0.5px;
+    }
+    .np-divider{height:1px;background:var(--border);margin:0 26px}
+    .np-content-wrap{flex:1;padding:18px 26px 22px;min-height:350px;display:flex;flex-direction:column}
+    .np-content-view{flex:1;font-size:14px;line-height:1.9;color:var(--text2);white-space:pre-wrap;word-break:break-word;min-height:320px}
+    .np-content-empty{color:var(--text3);font-style:italic}
+    .np-content-inp{
+      flex:1;width:100%;border:1.5px solid var(--border);border-radius:10px;outline:none;resize:none;
+      font-size:14px;line-height:1.9;color:var(--text);background:var(--surface2);
+      font-family:'Inter',sans-serif;padding:14px;min-height:320px;display:none;transition:border 0.2s;
+    }
+    .np-content-inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+    .np-footer{padding:12px 26px;border-top:1px solid var(--border);background:var(--surface2);display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+    .np-footer-info{font-size:11px;color:var(--text3)}
+    .np-del-btn{padding:6px 14px;background:none;border:1.5px solid rgba(240,96,96,0.4);border-radius:7px;color:var(--red);cursor:pointer;font-size:12px;font-weight:600;font-family:'Inter',sans-serif;transition:all 0.2s}
+    .np-del-btn:hover{background:rgba(240,96,96,0.1)}
   </style>
 </head>
 <body>
 
-<!-- HOME PAGE -->
-<div class="page-wrap" id="homePage">
-<div class="home">
-  <div class="header">
-    <h1>Notes Management Web Application</h1>
-    <button class="dark-btn" id="darkBtn" onclick="toggleDark()">Dark Mode</button>
-  </div>
-  <div class="conn-status" id="connStatus">Connecting...</div>
+<button class="login-dark-btn" id="globalDarkBtn" onclick="toggleDark()">☀ Light</button>
 
-  <div class="search-wrap">
-    <div class="section-label">Search Notes</div>
-    <input type="text" id="searchInp" placeholder="Type to search your notes..." oninput="renderNotes()" />
-  </div>
-
-  <div class="add-wrap">
-    <div class="section-label">Add New Note</div>
-    <div class="add-row">
-      <input type="text" id="addInp" placeholder="Type a note title and press Add..." />
-      <button class="add-btn" onclick="addNote()">Add</button>
+<!-- ══ LOGIN PAGE ══ -->
+<div id="loginPage">
+  <div class="login-left">
+    <div class="mesh"></div>
+    <div class="grid-bg"></div>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="login-left-inner">
+      <div class="app-logo-big">N</div>
+      <h1>Notes Management<br>Web Application</h1>
+      <p>A multi-container microservices application built with Docker Compose, Python Flask, MySQL and GitHub Actions CI/CD.</p>
+      <div style="display:inline-flex;flex-direction:column;align-items:flex-start;margin:0 auto">
+        <div class="feat"><div class="feat-dot"></div>Create and manage notes easily</div>
+        <div class="feat"><div class="feat-dot"></div>Read Mode and Edit Mode for each note</div>
+        <div class="feat"><div class="feat-dot"></div>Search, Dark Mode and Auto-save</div>
+        <div class="feat"><div class="feat-dot"></div>Data persists in MySQL database</div>
+        <div class="feat"><div class="feat-dot"></div>Automated CI/CD via GitHub Actions</div>
+      </div>
     </div>
   </div>
 
-  <div class="notes-count" id="notesCount"></div>
-  <div id="notesList"></div>
+  <div class="login-right">
+    <div class="lh">
+      <h2>Welcome Back</h2>
+      <p>Sign in to access your notes</p>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="loginTab" onclick="switchTab('login')">Login</button>
+      <button class="auth-tab" id="signupTab" onclick="switchTab('signup')">Sign Up</button>
+    </div>
+    <div class="amsg" id="authMsg"></div>
 
-  <div class="footer">
-    Tools Used: Docker | Docker Compose | Python Flask | MySQL | Nginx | GitHub Actions | Git
+    <!-- LOGIN -->
+    <div class="auth-form" id="loginForm">
+      <div class="fg">
+        <label class="flabel">Username</label>
+        <input class="finput" type="text" id="loginUser" placeholder="Enter your username" autocomplete="username" />
+      </div>
+      <div class="fg">
+        <label class="flabel">Password</label>
+        <div class="inwrap">
+          <input class="finput" type="password" id="loginPass" placeholder="Enter your password" autocomplete="current-password" />
+          <span class="iicon" onclick="togglePwd('loginPass',this)">Show</span>
+        </div>
+      </div>
+      <div class="form-row2">
+        <label class="rem"><input type="checkbox" id="rememberMe" /> Remember me</label>
+        <span class="flink" onclick="showForgot()">Forgot password?</span>
+      </div>
+      <button class="asub" onclick="doLogin()">Sign In</button>
+    </div>
+
+    <!-- SIGNUP -->
+    <div class="auth-form" id="signupForm" style="display:none">
+      <div class="fg">
+        <label class="flabel">Full Name</label>
+        <input class="finput" type="text" id="signupName" placeholder="Enter your full name" />
+      </div>
+      <div class="fg">
+        <label class="flabel">Username</label>
+        <input class="finput" type="text" id="signupUser" placeholder="Choose a username" />
+      </div>
+      <div class="fg">
+        <label class="flabel">Password</label>
+        <div class="inwrap">
+          <input class="finput" type="password" id="signupPass" placeholder="Create a password" oninput="checkStrength(this.value)" />
+          <span class="iicon" onclick="togglePwd('signupPass',this)">Show</span>
+        </div>
+        <div class="swrap" id="strengthWrap">
+          <div class="sbar"><div class="sfill" id="strengthFill"></div></div>
+          <div class="stxt" id="strengthText"></div>
+        </div>
+      </div>
+      <div class="fg">
+        <label class="flabel">Confirm Password</label>
+        <div class="inwrap">
+          <input class="finput" type="password" id="signupConfirm" placeholder="Confirm your password" />
+          <span class="iicon" onclick="togglePwd('signupConfirm',this)">Show</span>
+        </div>
+      </div>
+      <button class="asub" onclick="doSignup()">Create Account</button>
+    </div>
   </div>
 </div>
+
+<!-- ══ MAIN APP ══ -->
+<div id="appPage">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sb-logo">
+      <div class="sb-logo-icon">N</div>
+      <div>
+        <div class="sb-logo-text">NoteSpace</div>
+      </div>
+    </div>
+
+    <div class="sb-section">Menu</div>
+    <div class="sb-item active" onclick="showApp()">
+      <span class="sb-icon" id="iconHome"></span> Dashboard
+      <span class="sb-badge" id="sidebarCount">0</span>
+    </div>
+    <div class="sb-item" onclick="focusSearch()">
+      <span class="sb-icon" id="iconSearch"></span> Search
+    </div>
+    <div class="sb-item" onclick="focusAdd()">
+      <span class="sb-icon" id="iconNew"></span> New Note
+    </div>
+
+
+    <div class="sb-conn">
+      <span class="sb-conn-dot" id="sbDot"></span>
+      <span class="sb-conn-text" id="sbConnText">Connecting...</span>
+    </div>
+    <div class="sb-user">
+      <div class="sb-avatar" id="userAvatar"></div>
+      <div>
+        <div class="sb-uname" id="loggedUserName"></div>
+        <div class="sb-urole">Logged in</div>
+      </div>
+      <button class="sb-logout" id="logoutBtn" onclick="doLogout()" title="Logout"></button>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-title">Dashboard</div>
+      <div class="topbar-search">
+        <span class="ts-icon" id="iconTopSearch"></span>
+        <input type="text" id="searchInp" placeholder="Search notes..." oninput="renderNotes()" />
+      </div>
+      <div class="topbar-right">
+        <button class="tb-btn" onclick="toggleDark()" id="darkBtn">☀ Light</button>
+        <button class="tb-btn primary" onclick="focusAdd()">+ New Note</button>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="add-area">
+        <input type="text" id="addInp" placeholder="Note title — press Enter or click Add…" />
+        <button class="add-area-btn" onclick="addNote()">Add</button>
+      </div>
+
+      <div class="section-header">
+        <div class="section-title">Notes</div>
+        <div class="notes-meta" id="notesCount"></div>
+      </div>
+
+      <div class="notes-grid" id="notesList"></div>
+    </div>
+
+    <div style="padding:12px 28px;border-top:1px solid var(--border);font-size:11px;color:var(--text3);display:flex;gap:16px">
+      <span>Docker</span><span>|</span><span>Docker Compose</span><span>|</span><span>Python Flask</span><span>|</span><span>MySQL</span><span>|</span><span>Nginx</span><span>|</span><span>GitHub Actions</span><span>|</span><span>Git</span>
+    </div>
+  </div>
 </div>
 
-<!-- NOTE VIEW / EDIT PAGE -->
-<div class="page-wrap" id="notePage" style="display:none">
-<div class="note-page open" id="noteBox">
-
+<!-- ══ NOTE VIEW/EDIT ══ -->
+<div id="notePage">
+<div class="note-page">
   <div class="np-header">
-    <button class="back-btn" onclick="goBack()">&#8592; Back</button>
+    <button class="back-btn" onclick="goBack()">← Back</button>
     <div class="np-header-mid">
-      <div class="np-breadcrumb">Notes Management Web Application &rsaquo; Notes</div>
+      <div class="np-breadcrumb">Dashboard › Notes</div>
       <div class="np-timestamp" id="npTimestamp"></div>
     </div>
-    <span class="saved-msg" id="savedMsg">Saved</span>
+    <span class="saved-msg" id="savedMsg">✓ Saved</span>
     <span class="mode-badge mode-read" id="modeBadge">Read Mode</span>
-    <!-- READ MODE: show Edit button -->
-    <button class="edit-toggle-btn btn-to-edit" id="editBtn" onclick="enterEditMode()">Edit</button>
-    <!-- EDIT MODE: show Save + Cancel -->
-    <button class="edit-toggle-btn btn-save" id="saveBtn" style="display:none" onclick="saveNote()">Save</button>
-    <button class="edit-toggle-btn btn-cancel" id="cancelBtn" style="display:none" onclick="cancelEdit()">Cancel</button>
+    <button class="etbtn btn-to-edit" id="editBtn" onclick="enterEditMode()">Edit</button>
+    <button class="etbtn btn-save" id="saveBtn" style="display:none" onclick="saveNote()">Save</button>
+    <button class="etbtn btn-cancel" id="cancelBtn" style="display:none" onclick="cancelEdit()">Cancel</button>
   </div>
-
-  <!-- TITLE -->
   <div class="np-title-wrap">
     <div class="np-title-view" id="npTitleView"></div>
-    <input class="np-title-inp" type="text" id="npTitleInp" placeholder="Note title..." />
+    <input class="np-title-inp" type="text" id="npTitleInp" placeholder="Note title…" />
   </div>
   <div class="np-divider"></div>
-
-  <!-- CONTENT -->
   <div class="np-content-wrap">
     <div class="np-content-view" id="npContentView"></div>
-    <textarea class="np-content-inp" id="npContentInp" placeholder="Start writing your note content here...&#10;&#10;You can write anything — steps, ideas, commands, details."></textarea>
+    <textarea class="np-content-inp" id="npContentInp" placeholder="Start writing your note here…"></textarea>
   </div>
-
   <div class="np-footer">
     <div class="np-footer-info" id="npWordCount"></div>
     <button class="np-del-btn" onclick="deleteCurrentNote()">Delete Note</button>
   </div>
-
 </div>
 </div>
 
 <script>
   const API = "http://localhost:5000/notes";
-  let allNotes = [];
-  let currentNote = null;
-  let isEditMode = false;
-  let originalTitle = '';
-  let originalContent = '';
 
-  // ── DARK MODE ─────────────────────────────
+  const COLORS = ['purple','blue','green','yellow','orange'];
+  let USERS = JSON.parse(localStorage.getItem('nmwa_users') || 'null') || {
+    admin:   { pass:'1234',   name:'Admin' },
+    maadh:   { pass:'12345',  name:'Maadhava' },
+    student: { pass:'lpu123', name:'Student' },
+  };
+  let loggedUser = null, allNotes = [], currentNote = null;
+  let isEditMode = false, originalTitle = '', originalContent = '';
+
+  // ── DARK MODE ────────────────────────────────
   function toggleDark() {
-    document.body.classList.toggle('dark');
-    document.getElementById('darkBtn').textContent =
-      document.body.classList.contains('dark') ? 'Light Mode' : 'Dark Mode';
+    document.body.classList.toggle('light');
+    var isLight = document.body.classList.contains('light');
+    var lbl = isLight ? '🌙 Dark' : '☀ Light';
+    var gd = document.getElementById('globalDarkBtn');
+    var db = document.getElementById('darkBtn');
+    if (gd) gd.textContent = isLight ? '🌙 Dark' : '☀ Light';
+    if (db) db.textContent = lbl;
   }
 
-  // ── PAGES ─────────────────────────────────
-  function showHome() {
-    document.getElementById('homePage').style.display = 'flex';
-    document.getElementById('notePage').style.display = 'none';
-    window.scrollTo(0,0);
+  // ── AUTH TABS ────────────────────────────────
+  function switchTab(tab) {
+    document.getElementById('loginForm').style.display   = tab==='login'  ? 'block' : 'none';
+    document.getElementById('signupForm').style.display  = tab==='signup' ? 'block' : 'none';
+    document.getElementById('loginTab').className  = 'auth-tab'+(tab==='login' ?' active':'');
+    document.getElementById('signupTab').className = 'auth-tab'+(tab==='signup'?' active':'');
+    clearMsg();
   }
-  function showNotePage() {
-    document.getElementById('homePage').style.display = 'none';
-    document.getElementById('notePage').style.display = 'flex';
-    window.scrollTo(0,0);
+  function togglePwd(id, btn) {
+    var inp = document.getElementById(id);
+    inp.type = inp.type==='password' ? 'text' : 'password';
+    btn.textContent = inp.type==='password' ? 'Show' : 'Hide';
+  }
+  function checkStrength(val) {
+    var wrap = document.getElementById('strengthWrap');
+    var fill = document.getElementById('strengthFill');
+    var text = document.getElementById('strengthText');
+    if (!val) { wrap.className='swrap'; return; }
+    wrap.className='swrap show';
+    var s=0;
+    if(val.length>=6)s++; if(val.length>=10)s++;
+    if(/[A-Z]/.test(val))s++; if(/[0-9]/.test(val))s++;
+    if(/[^A-Za-z0-9]/.test(val))s++;
+    var lvls=[{w:'20%',bg:'#f06060',l:'Very Weak'},{w:'40%',bg:'#f09060',l:'Weak'},{w:'60%',bg:'#f5c842',l:'Fair'},{w:'80%',bg:'#4ecb71',l:'Strong'},{w:'100%',bg:'#27ae60',l:'Very Strong'}];
+    var lv=lvls[Math.min(s,4)];
+    fill.style.width=lv.w; fill.style.background=lv.bg; text.textContent='Strength: '+lv.l; text.style.color=lv.bg;
+  }
+  function showMsg(m, t) {
+    var el=document.getElementById('authMsg');
+    el.textContent=m; el.className='amsg show '+t;
+    setTimeout(clearMsg,4000);
+  }
+  function clearMsg() { document.getElementById('authMsg').className='amsg'; }
+  function showForgot() { showMsg('Use demo credentials or create a new account.','ok'); }
+
+  // ── LOGIN / SIGNUP ───────────────────────────
+  function doLogin() {
+    var u=document.getElementById('loginUser').value.trim();
+    var p=document.getElementById('loginPass').value;
+    if(!u||!p){showMsg('Please enter username and password.','err');return;}
+    var userObj=USERS[u.toLowerCase()];
+    if(userObj&&userObj.pass===p){
+      loggedUser={username:u.toLowerCase(),name:userObj.name};
+      enterApp();
+    } else {
+      showMsg('Invalid username or password. Try: admin / 1234','err');
+      document.getElementById('loginPass').value='';
+    }
+  }
+  function doSignup() {
+    var name=document.getElementById('signupName').value.trim();
+    var user=document.getElementById('signupUser').value.trim().toLowerCase();
+    var pass=document.getElementById('signupPass').value;
+    var confirm=document.getElementById('signupConfirm').value;
+    if(!name||!user||!pass||!confirm){showMsg('Please fill in all fields.','err');return;}
+    if(user.length<3){showMsg('Username must be at least 3 characters.','err');return;}
+    if(pass.length<4){showMsg('Password must be at least 4 characters.','err');return;}
+    if(pass!==confirm){showMsg('Passwords do not match.','err');return;}
+    if(USERS[user]){showMsg('Username already exists.','err');return;}
+    USERS[user]={pass:pass,name:name};
+    localStorage.setItem('nmwa_users',JSON.stringify(USERS));
+    showMsg('Account created! Logging you in...','ok');
+    setTimeout(function(){loggedUser={username:user,name:name};enterApp();},1000);
+  }
+  function enterApp() {
+    document.getElementById('loginPage').style.display='none';
+    document.getElementById('appPage').style.display='flex';
+    document.getElementById('globalDarkBtn').style.display='none';
+    document.getElementById('loggedUserName').textContent=loggedUser.name;
+    document.getElementById('userAvatar').textContent=loggedUser.name[0].toUpperCase();
+    loadNotes();
+  }
+  function doLogout() {
+    loggedUser=null; allNotes=[]; currentNote=null;
+    document.getElementById('appPage').style.display='none';
+    document.getElementById('notePage').style.display='none';
+    document.getElementById('loginPage').style.display='flex';
+    document.getElementById('globalDarkBtn').style.display='block';
+    document.getElementById('loginUser').value='';
+    document.getElementById('loginPass').value='';
+    clearMsg(); switchTab('login');
   }
 
-  // ── LOAD NOTES ────────────────────────────
+  // ── PAGES ───────────────────────────────────
+  function showApp() {
+    document.getElementById('appPage').style.display='flex';
+    document.getElementById('notePage').style.display='none';
+    window.scrollTo(0,0);
+  }
+  function showNotePg() {
+    document.getElementById('appPage').style.display='none';
+    document.getElementById('notePage').style.display='flex';
+    window.scrollTo(0,0);
+  }
+  function focusSearch(){ document.getElementById('searchInp').focus(); showApp(); }
+  function focusAdd(){ document.getElementById('addInp').focus(); showApp(); }
+
+  // ── LOAD NOTES ──────────────────────────────
   async function loadNotes() {
     try {
-      var r = await fetch(API);
-      allNotes = await r.json();
-      var st = document.getElementById('connStatus');
-      st.textContent = 'All 3 microservices connected and running';
-      st.className = 'conn-status';
+      var r=await fetch(API);
+      allNotes=await r.json();
+      document.getElementById('sbDot').className='sb-conn-dot';
+      document.getElementById('sbConnText').textContent='All services running';
       renderNotes();
     } catch(e) {
-      var st = document.getElementById('connStatus');
-      st.textContent = 'Connecting to backend...';
-      st.className = 'conn-status offline';
-      setTimeout(loadNotes, 3000);
+      document.getElementById('sbDot').className='sb-conn-dot off';
+      document.getElementById('sbConnText').textContent='Connecting...';
+      setTimeout(loadNotes,3000);
     }
   }
 
-  // ── RENDER HOME LIST ──────────────────────
+  // ── RENDER CARDS ────────────────────────────
+  var colorMap = {};
+  var colorIdx = 0;
+  function getColor(id) {
+    if (!colorMap[id]) {
+      colorMap[id] = COLORS[colorIdx % COLORS.length];
+      colorIdx++;
+    }
+    return colorMap[id];
+  }
+
   function renderNotes() {
-    var q = (document.getElementById('searchInp').value || '').toLowerCase();
-    var filtered = allNotes.filter(function(n){
-      return (n.title||'').toLowerCase().includes(q) ||
-             (n.content||'').toLowerCase().includes(q);
+    var q=(document.getElementById('searchInp').value||'').toLowerCase();
+    var filtered=allNotes.filter(function(n){
+      return (n.title||'').toLowerCase().includes(q)||(n.content||'').toLowerCase().includes(q);
     });
-
-    document.getElementById('notesCount').textContent =
-      filtered.length + ' note' + (filtered.length !== 1 ? 's' : '') + ' saved';
-
-    var list = document.getElementById('notesList');
-    if (filtered.length === 0) {
-      list.innerHTML = '<div class="no-notes">' +
-        (q ? 'No notes match your search.' : 'No notes yet. Add one above!') + '</div>';
+    document.getElementById('notesCount').textContent=filtered.length+' note'+(filtered.length!==1?'s':'')+' saved';
+    document.getElementById('sidebarCount').textContent=allNotes.length;
+    var list=document.getElementById('notesList');
+    if(filtered.length===0){
+      list.innerHTML='<div class="no-notes"><span>'+(q?'[ ]':'[ ]')+'</span>'+(q?'No notes match your search.':'No notes yet. Add one above!')+'</div>';
       return;
     }
-
-    list.innerHTML = '';
-    filtered.forEach(function(n) {
-      var init = (n.title||'N').trim()[0].toUpperCase();
-      var preview = (n.content||'').replace(/\n/g,' ').trim();
-      if (!preview) preview = 'Click Open to view and write content...';
-      if (preview.length > 55) preview = preview.substring(0,55) + '...';
-
-      var card = document.createElement('div');
-      card.className = 'note-card';
-      card.innerHTML =
-        '<div class="note-card-top" onclick="openNote(' + n.id + ', false)">' +
-          '<div class="note-icon">' + init + '</div>' +
-          '<div class="note-info">' +
-            '<div class="note-title">' + escHtml(n.title||'Untitled') + '</div>' +
-            '<div class="note-preview">' + escHtml(preview) + '</div>' +
-          '</div>' +
-          '<div class="note-date">' + fmtDate(n.updated_at) + '</div>' +
-        '</div>' +
-        '<div class="note-actions">' +
-          '<button class="nab open-btn-s" onclick="openNote(' + n.id + ', false)">Open</button>' +
-          '<button class="nab edit-btn-s" onclick="openNote(' + n.id + ', true)">Edit</button>' +
-          '<button class="nab del-btn-s" onclick="deleteNote(' + n.id + ', event)">Delete</button>' +
+    list.innerHTML='';
+    var cardColors = ['c-purple','c-blue','c-green','c-yellow','c-orange'];
+    var cardLabels = {
+      'c-purple': 'Personal',
+      'c-blue':   'Study',
+      'c-green':  'Tips',
+      'c-yellow': 'Important',
+      'c-orange': 'Review'
+    };
+    filtered.forEach(function(n,i){
+      var colorClass = cardColors[i % cardColors.length];
+      // keep same color per note id
+      var seed = n.id % 5;
+      colorClass = cardColors[seed];
+      var label = cardLabels[colorClass];
+      var preview=(n.content||'').replace(/\n/g,' ').trim() || 'Click to open and add content...';
+      var wordCount = (n.content||'').trim() ? (n.content||'').trim().split(/\s+/).length : 0;
+      var charCount = (n.content||'').length;
+      var card=document.createElement('div');
+      card.className='ncard '+colorClass;
+      card.style.animationDelay=(i*0.05)+'s';
+      card.onclick=function(){ openNote(n.id,false); };
+      card.innerHTML=
+        '<div class="nc-accent"></div>'+
+        '<div class="nc-body">'+
+          '<div class="nc-top">'+
+            '<div class="nc-dot"></div>'+
+            '<span class="nc-tag">'+label+'</span>'+
+          '</div>'+
+          '<div class="nc-title">'+escHtml(n.title||'Untitled')+'</div>'+
+          '<div class="nc-preview">'+escHtml(preview)+'</div>'+
+          '<div class="nc-wordcount">'+wordCount+' words &middot; '+charCount+' chars</div>'+
+          '<div class="nc-footer">'+
+            '<span class="nc-date">'+fmtDate(n.updated_at)+'</span>'+
+            '<div class="nc-actions">'+
+              '<button class="nca edit" onclick="openNote('+n.id+',true);event.stopPropagation()">Edit</button>'+
+              '<button class="nca del" onclick="deleteNote('+n.id+',event)">Delete</button>'+
+            '</div>'+
+          '</div>'+
         '</div>';
       list.appendChild(card);
     });
   }
 
-  // ── ADD NOTE ──────────────────────────────
+  // ── ADD ─────────────────────────────────────
   async function addNote() {
-    var inp = document.getElementById('addInp');
-    var title = inp.value.trim();
-    if (!title) { inp.focus(); return; }
+    var inp=document.getElementById('addInp');
+    var title=inp.value.trim();
+    if(!title){inp.focus();return;}
     try {
-      var r = await fetch(API, {
-        method: 'POST',
-        headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({title: title, content: ''})
-      });
-      var note = await r.json();
-      allNotes.unshift(note);
-      inp.value = '';
-      renderNotes();
-      // open immediately in edit mode so user can write content
-      openNote(note.id, true);
-    } catch(e) {
-      alert('Error creating note. Make sure Docker containers are running.');
-    }
+      var r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:title,content:''})});
+      var note=await r.json();
+      allNotes.unshift(note); inp.value=''; renderNotes(); openNote(note.id,true);
+    } catch(e){alert('Error creating note. Make sure Docker containers are running.');}
   }
-
-  document.getElementById('addInp').addEventListener('keypress', function(e){
-    if (e.key === 'Enter') addNote();
+  document.addEventListener('DOMContentLoaded', function(){
+    document.getElementById('addInp').addEventListener('keypress',function(e){if(e.key==='Enter')addNote();});
+    document.getElementById('loginPass').addEventListener('keypress',function(e){if(e.key==='Enter')doLogin();});
+    document.getElementById('signupConfirm').addEventListener('keypress',function(e){if(e.key==='Enter')doSignup();});
   });
 
-  // ── OPEN NOTE ─────────────────────────────
-  // openInEditMode = false → read mode
-  // openInEditMode = true  → edit mode directly
-  async function openNote(id, openInEditMode) {
-    try {
-      var r = await fetch(API + '/' + id);
-      currentNote = await r.json();
-    } catch(e) {
-      currentNote = allNotes.find(function(n){ return n.id === id; }) || null;
-    }
-    if (!currentNote) return;
-
-    // store originals for cancel
-    originalTitle   = currentNote.title   || '';
-    originalContent = currentNote.content || '';
-
-    // fill fields
-    document.getElementById('npTitleView').textContent    = currentNote.title || 'Untitled';
-    document.getElementById('npTitleInp').value           = currentNote.title || '';
-    document.getElementById('npContentInp').value         = currentNote.content || '';
-    setContentView(currentNote.content || '');
+  // ── OPEN NOTE ───────────────────────────────
+  async function openNote(id,editMode) {
+    try{var r=await fetch(API+'/'+id);currentNote=await r.json();}
+    catch(e){currentNote=allNotes.find(function(n){return n.id===id;})||null;}
+    if(!currentNote)return;
+    originalTitle=currentNote.title||'';
+    originalContent=currentNote.content||'';
+    document.getElementById('npTitleView').textContent=currentNote.title||'Untitled';
+    document.getElementById('npTitleInp').value=currentNote.title||'';
+    document.getElementById('npContentInp').value=currentNote.content||'';
+    setContentView(currentNote.content||'');
     updateWordCount();
-
-    document.getElementById('npTimestamp').textContent =
-      currentNote.updated_at ? 'Last saved: ' + fmtDate(currentNote.updated_at) : 'Not saved yet';
-
-    if (openInEditMode) {
-      setEditMode(true);
-    } else {
-      setEditMode(false);
-    }
-
-    showNotePage();
+    document.getElementById('npTimestamp').textContent=currentNote.updated_at?'Last saved: '+fmtDate(currentNote.updated_at):'Not saved yet';
+    setEditMode(editMode||false);
+    showNotePg();
   }
-
-  // ── SET READ / EDIT MODE ──────────────────
-  function setEditMode(on) {
-    isEditMode = on;
-
-    // title
-    document.getElementById('npTitleView').style.display = on ? 'none' : 'block';
-    document.getElementById('npTitleInp').style.display  = on ? 'block' : 'none';
-
-    // content
-    document.getElementById('npContentView').style.display = on ? 'none' : 'block';
-    document.getElementById('npContentInp').style.display  = on ? 'block' : 'none';
-
-    // buttons
-    document.getElementById('editBtn').style.display   = on ? 'none' : 'inline-block';
-    document.getElementById('saveBtn').style.display   = on ? 'inline-block' : 'none';
-    document.getElementById('cancelBtn').style.display = on ? 'inline-block' : 'none';
-
-    // badge
-    var badge = document.getElementById('modeBadge');
-    badge.textContent = on ? 'Edit Mode' : 'Read Mode';
-    badge.className   = 'mode-badge ' + (on ? 'mode-edit' : 'mode-read');
-
-    if (on) {
-      setTimeout(function(){
-        document.getElementById('npContentInp').focus();
-      }, 50);
-    }
+  function setEditMode(on){
+    isEditMode=on;
+    document.getElementById('npTitleView').style.display=on?'none':'block';
+    document.getElementById('npTitleInp').style.display=on?'block':'none';
+    document.getElementById('npContentView').style.display=on?'none':'block';
+    document.getElementById('npContentInp').style.display=on?'block':'none';
+    document.getElementById('editBtn').style.display=on?'none':'inline-block';
+    document.getElementById('saveBtn').style.display=on?'inline-block':'none';
+    document.getElementById('cancelBtn').style.display=on?'inline-block':'none';
+    var badge=document.getElementById('modeBadge');
+    badge.textContent=on?'Edit Mode':'Read Mode';
+    badge.className='mode-badge '+(on?'mode-edit':'mode-read');
+    if(on)setTimeout(function(){document.getElementById('npContentInp').focus();},50);
   }
-
-  function enterEditMode() {
-    // store current view as originals before editing
-    originalTitle   = currentNote.title   || '';
-    originalContent = currentNote.content || '';
-    document.getElementById('npTitleInp').value   = originalTitle;
-    document.getElementById('npContentInp').value = originalContent;
+  function enterEditMode(){
+    originalTitle=currentNote.title||'';
+    originalContent=currentNote.content||'';
+    document.getElementById('npTitleInp').value=originalTitle;
+    document.getElementById('npContentInp').value=originalContent;
     setEditMode(true);
   }
-
-  function cancelEdit() {
-    // restore originals
-    document.getElementById('npTitleView').textContent = originalTitle || 'Untitled';
-    document.getElementById('npContentInp').value      = originalContent;
+  function cancelEdit(){
+    document.getElementById('npTitleView').textContent=originalTitle||'Untitled';
     setContentView(originalContent);
     setEditMode(false);
   }
-
-  // ── SET CONTENT VIEW (read mode) ──────────
-  function setContentView(content) {
-    var view = document.getElementById('npContentView');
-    if (!content || !content.trim()) {
-      view.innerHTML = '<span class="np-content-empty">No content yet. Click Edit to start writing.</span>';
-    } else {
-      view.textContent = content;
-    }
+  function setContentView(content){
+    var view=document.getElementById('npContentView');
+    view.innerHTML=(!content||!content.trim())
+      ?'<span class="np-content-empty">No content yet. Click Edit to start writing.</span>'
+      :'';
+    if(content&&content.trim()) view.textContent=content;
   }
-
-  // ── SAVE NOTE ─────────────────────────────
-  async function saveNote() {
-    if (!currentNote) return;
-    var title   = document.getElementById('npTitleInp').value.trim() || 'Untitled';
-    var content = document.getElementById('npContentInp').value;
-    try {
-      var r = await fetch(API + '/' + currentNote.id, {
-        method: 'PUT',
-        headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({title: title, content: content})
-      });
-      var updated = await r.json();
-      currentNote.title   = title;
-      currentNote.content = content;
-      if (updated.updated_at) currentNote.updated_at = updated.updated_at;
-
-      // update originals
-      originalTitle   = title;
-      originalContent = content;
-
-      // update view
-      document.getElementById('npTitleView').textContent = title;
-      setContentView(content);
-      updateWordCount();
-      document.getElementById('npTimestamp').textContent =
-        'Last saved: ' + (updated.updated_at ? fmtDate(updated.updated_at) : 'just now');
-
-      // update local list
-      var idx = allNotes.findIndex(function(n){ return n.id === currentNote.id; });
-      if (idx >= 0) { allNotes[idx].title = title; allNotes[idx].content = content; }
-
-      // switch to read mode
+  async function saveNote(){
+    if(!currentNote)return;
+    var title=document.getElementById('npTitleInp').value.trim()||'Untitled';
+    var content=document.getElementById('npContentInp').value;
+    try{
+      var r=await fetch(API+'/'+currentNote.id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({title,content})});
+      var updated=await r.json();
+      currentNote.title=title; currentNote.content=content;
+      if(updated.updated_at) currentNote.updated_at=updated.updated_at;
+      originalTitle=title; originalContent=content;
+      document.getElementById('npTitleView').textContent=title;
+      setContentView(content); updateWordCount();
+      document.getElementById('npTimestamp').textContent='Last saved: '+(updated.updated_at?fmtDate(updated.updated_at):'just now');
+      var idx=allNotes.findIndex(function(n){return n.id===currentNote.id;});
+      if(idx>=0){allNotes[idx].title=title;allNotes[idx].content=content;}
       setEditMode(false);
-
-      // show saved badge
-      var msg = document.getElementById('savedMsg');
-      msg.className = 'saved-msg show';
-      setTimeout(function(){ msg.className = 'saved-msg'; }, 2000);
-    } catch(e) {
-      alert('Error saving note.');
-    }
+      var msg=document.getElementById('savedMsg');
+      msg.className='saved-msg show'; setTimeout(function(){msg.className='saved-msg';},2000);
+    }catch(e){alert('Error saving note.');}
   }
-
-  // ── BACK ──────────────────────────────────
-  function goBack() {
-    currentNote = null;
-    isEditMode  = false;
-    loadNotes();
-    showHome();
+  function goBack(){currentNote=null;isEditMode=false;loadNotes();showApp();}
+  async function deleteCurrentNote(){
+    if(!currentNote)return;
+    if(!confirm('Delete "' + (currentNote.title||'this note') + '"?'))return;
+    try{
+      await fetch(API+'/'+currentNote.id,{method:'DELETE'});
+      allNotes=allNotes.filter(function(n){return n.id!==currentNote.id;});
+      currentNote=null; showApp(); renderNotes();
+    }catch(e){alert('Error deleting note.');}
   }
-
-  // ── DELETE FROM NOTE PAGE ─────────────────
-  async function deleteCurrentNote() {
-    if (!currentNote) return;
-    if (!confirm('Delete "' + (currentNote.title||'this note') + '"? This cannot be undone.')) return;
-    try {
-      await fetch(API + '/' + currentNote.id, {method:'DELETE'});
-      allNotes = allNotes.filter(function(n){ return n.id !== currentNote.id; });
-      currentNote = null;
-      showHome();
-      renderNotes();
-    } catch(e) {
-      alert('Error deleting note.');
-    }
-  }
-
-  // ── DELETE FROM HOME LIST ─────────────────
-  async function deleteNote(id, event) {
+  async function deleteNote(id,event){
     event.stopPropagation();
-    var note = allNotes.find(function(n){ return n.id === id; });
-    if (!confirm('Delete "' + (note ? note.title : 'this note') + '"?')) return;
-    try {
-      await fetch(API + '/' + id, {method:'DELETE'});
-      allNotes = allNotes.filter(function(n){ return n.id !== id; });
-      renderNotes();
-    } catch(e) {
-      alert('Error deleting note.');
-    }
+    var note=allNotes.find(function(n){return n.id===id;});
+    if(!confirm('Delete "' + (note?note.title:'this note') + '"?'))return;
+    try{
+      await fetch(API+'/'+id,{method:'DELETE'});
+      allNotes=allNotes.filter(function(n){return n.id!==id;}); renderNotes();
+    }catch(e){alert('Error deleting note.');}
   }
-
-  // ── WORD COUNT ────────────────────────────
-  function updateWordCount() {
-    var content = (currentNote && currentNote.content) || '';
-    var inp = document.getElementById('npContentInp').value || content;
-    var words = inp.trim() ? inp.trim().split(/\s+/).length : 0;
-    document.getElementById('npWordCount').textContent =
-      words + ' word' + (words !== 1 ? 's' : '') + ' | ' + inp.length + ' characters';
+  function updateWordCount(){
+    var c=(document.getElementById('npContentInp').value)||'';
+    var w=c.trim()?c.trim().split(/\s+/).length:0;
+    document.getElementById('npWordCount').textContent=w+' word'+(w!==1?'s':'')+' · '+c.length+' characters';
   }
-
-  // ── HELPERS ───────────────────────────────
-  function fmtDate(str) {
-    if (!str) return '';
-    var d = new Date(str);
-    return d.toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'numeric'}) +
-           ' ' + d.toLocaleTimeString('en-IN', {hour:'2-digit',minute:'2-digit'});
+  function fmtDate(str){
+    if(!str)return'';
+    var d=new Date(str);
+    return d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})+' '+d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
   }
-
-  function escHtml(t) {
-    return String(t)
-      .replace(/&/g,'&amp;').replace(/</g,'&lt;')
-      .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  function escHtml(t){
+    return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
-
-  // Ctrl+S shortcut
-  document.addEventListener('keydown', function(e) {
-    if ((e.ctrlKey||e.metaKey) && e.key==='s') {
-      e.preventDefault();
-      if (currentNote && isEditMode) saveNote();
-    }
-    if (e.key==='Escape' && currentNote) goBack();
+  document.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();if(currentNote&&isEditMode)saveNote();}
+    if(e.key==='Escape'&&currentNote)goBack();
   });
 
-  // START
-  loadNotes();
+  // ── EMOJI INJECTION (encoding-safe via JS) ──
+  document.addEventListener('DOMContentLoaded', function(){
+    var home   = document.getElementById('iconHome');
+    var search = document.getElementById('iconSearch');
+    var newN   = document.getElementById('iconNew');
+    var topS   = document.getElementById('iconTopSearch');
+    var logout = document.getElementById('logoutBtn');
+    if(home)   home.textContent   = '\uD83C\uDFE0'; // 🏠
+    if(search) search.textContent = '\uD83D\uDD0D'; // 🔍
+    if(newN)   newN.textContent   = '\u270F\uFE0F'; // ✏️
+    if(topS)   topS.textContent   = '\uD83D\uDD0D'; // 🔍
+    if(logout) logout.textContent = '\u23FB';        // ⏻
+  });
+
+  // card tag emojis assigned per card type in renderNotes via data attr
+  var stickyEmoji = '\uD83D\uDCCC'; // 📌
+  var docEmoji    = '\uD83D\uDCC4'; // 📄
 </script>
 </body>
 </html>
